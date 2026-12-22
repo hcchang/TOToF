@@ -21,7 +21,7 @@ This is a **development snapshot from October 2021**, not the exact code behind 
 - The surface-normal (cosine) loss described in the paper is not included. This version trains with a masked, multi-scale MSE depth loss.
 - The network applies a spatial attention mask that the paper does not describe.
 - Training settings in `options/train.yml` may differ from those in the paper.
-- **The dataset and pretrained weights are not included.**
+- **The dataset and pretrained weights are not included.** We are still trying to locate them and intend to share them here if they are found. What we recover may be incomplete, so we cannot promise a release.
 
 ## Installation
 
