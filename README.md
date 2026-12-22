@@ -3,6 +3,8 @@
 Code for **A Dataset and Multi-scale Attention Network for 3D Imaging of Transparent Objects**
 Chun-Cheng Yang, Ajmal Saeed Mian, Hung-Chih Chang
 
+[[Paper (PDF)]](paper/TOToF.pdf)
+
 The network predicts the depth of transparent objects using only a Time-of-Flight (ToF) sensor.
 Its input is the phase and infrared (IR) images at two modulation frequencies (25 MHz and 50 MHz); no RGB image is needed.
 
@@ -98,4 +100,4 @@ Compared with the 2021 snapshot, unused HINet/BasicSR code was removed and three
 ## License and acknowledgements
 
 Released under the MIT license. This code is based on [HINet](https://github.com/megvii-model/HINet) (MIT) and
-[BasicSR](https://github.com/xinntao/BasicSR) (Apache 2.0). See [LICENSE](LICENSE) for both notices.
+[BasicSR](https://github.com/xinntao/BasicSR) (Apache 2.0). See [LICENSE](LICENSE) for both notices. The MIT license covers the code only; the paper in `paper/` remains the copyright of its authors.
