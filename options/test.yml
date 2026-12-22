@@ -1,0 +1,63 @@
+# general settings
+name: TOToF_test
+model_type: ImageRestorationModel
+scale: 1
+num_gpu: 1  # set num_gpu: 0 for cpu mode
+manual_seed: 100
+
+datasets:
+  test:
+    name: TOToF_test
+    type: transparant_val_dataset
+    dataset:
+      _1:
+        dataroot_gt: datasets/TOToF/Val
+        dataroot_lq: datasets/TOToF/Val
+        categories: ['funnel']
+
+
+#network structures
+network_g:
+  type: Transparent3D
+  backbone: resnet
+  decoder: false
+  regression_block: true
+
+
+# path to a checkpoint produced by train.py
+path:
+  pretrain_network_g: experiments/TOToF/models/net_g_latest.pth
+  strict_load_g: true
+  resume_state: ~
+
+# validation settings
+val:
+  save_img: true
+#  grids: true
+#  crop_size: 256
+  rgb2bgr: false
+  use_image: false
+  max_minibatch: 8
+
+  metrics:
+    rmse: # metric name, can be arbitrary
+      type: calculate_rmse
+      crop_border: 0
+      test_y_channel: false
+    rel: # metric name, can be arbitrary
+      type: calculate_rel
+      crop_border: 0
+      test_y_channel: false
+    mae: # metric name, can be arbitrary
+      type: calculate_mae
+      crop_border: 0
+      test_y_channel: false
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: false
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: false
+

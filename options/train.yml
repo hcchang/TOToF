@@ -1,0 +1,126 @@
+# general settings
+name: TOToF
+model_type: ImageRestorationModel
+scale: 1
+num_gpu: 1  # set num_gpu: 0 for cpu mode
+manual_seed: 100
+
+# dataset and data loader settings
+datasets:
+  train:
+    name: RealToF
+    type: transparant_image_dataset
+    dataset:
+      _1:
+        dataroot_gt: datasets/TOToF/Train
+        dataroot_lq: datasets/TOToF/Train
+        categories: ['faceMask', 'pouringKettle', 'waterbottle', 'funnel', 'cardHolder', 'riceCup', 'squareCan']
+        times: 1 
+
+
+    use_flip: true
+    use_rot: false
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 4
+    batch_size_per_gpu: 8
+    dataset_enlarge_ratio: 1
+    prefetch_mode: ~
+
+  val:
+    name: RealToF_val
+    type: transparant_val_dataset
+    dataset:
+      _1:
+        dataroot_gt: datasets/TOToF/Val
+        dataroot_lq: datasets/TOToF/Val
+        categories: ['funnel']
+
+
+#network structures
+network_g:
+  type: Transparent3D
+  backbone: resnet
+  decoder: false
+  regression_block: true
+
+
+# path
+path:
+  pretrain_network_g: ~
+  strict_load_g: true
+  resume_state: ~
+
+# training settings
+train:
+  optim_g:
+    type: Adam
+    lr: !!float 2e-4
+ #   weight_decay: 0
+    betas: [0.9, 0.999]
+
+  scheduler:
+    type: TrueCosineAnnealingLR
+    T_max: 100000
+    eta_min: !!float 1e-6
+
+  total_iter: 100000
+  warmup_iter: -1 # no warm up
+  use_grad_clip: true
+
+  # losses
+  depth_opt:
+    type: MSELoss
+    loss_weight: 1
+    reduction: mean
+  mask_opt:
+    type: DiceLoss
+    loss_weight: 0
+    # reduction: mean
+
+# validation settings
+val:
+  val_freq: 500
+  save_img: true
+#  grids: true
+#  crop_size: 256
+  rgb2bgr: false
+  use_image: false
+  max_minibatch: 8
+
+  metrics:
+    rmse: # metric name, can be arbitrary
+      type: calculate_rmse
+      crop_border: 0
+      test_y_channel: false
+    rel: # metric name, can be arbitrary
+      type: calculate_rel
+      crop_border: 0
+      test_y_channel: false
+    mae: # metric name, can be arbitrary
+      type: calculate_mae
+      crop_border: 0
+      test_y_channel: false
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: false
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: false
+
+# logging settings
+logger:
+  print_freq: 50
+  save_checkpoint_freq: !!float 5e2
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29500
